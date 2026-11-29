@@ -31,7 +31,8 @@ function loadDotEnv() {
 const MIME = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg',
-  '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json', '.md': 'text/markdown; charset=utf-8'
+  '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json', '.md': 'text/markdown; charset=utf-8',
+  '.pdf': 'application/pdf'
 };
 
 // Same security headers as vercel.json, so local runs and the e2e test behave like production.
@@ -64,8 +65,8 @@ function createServer() {
         return res.end();
       }
       if (urlPath === '/pdf' || urlPath === '/pdf/') {
-        res.writeHead(307, { Location: 'https://drive.google.com/file/d/1H72hhe8tI-eKtXzMY15sJSbAD0vsT7Sr/view?usp=sharing' });
-        return res.end();
+        res.setHeader('Content-Disposition', 'inline; filename="IBA_Practical_Definitive_Guide.pdf"');
+        return serveStatic(req, res, '/aplyd/pdf.pdf');
       }
       // Mirror vercel.json: everything outside /aplyd and /api is served from /aplyd
       return serveStatic(req, res, urlPath.startsWith('/aplyd') ? urlPath : '/aplyd' + urlPath);

@@ -6,10 +6,11 @@
     "api/erp.js": { "maxDuration": 10 }
   },
   "redirects": [
-    { "source": "/", "destination": "/aplyd/index.html", "permanent": false },
-    { "source": "/pdf", "destination": "https://drive.google.com/file/d/1H72hhe8tI-eKtXzMY15sJSbAD0vsT7Sr/view?usp=sharing", "permanent": false }
+    { "source": "/", "destination": "/aplyd/index.html", "permanent": false }
   ],
   "rewrites": [
+    { "source": "/pdf", "destination": "/aplyd/pdf.pdf" },
+    { "source": "/pdf/", "destination": "/aplyd/pdf.pdf" },
     { "source": "/((?!aplyd/|api/).*)", "destination": "/aplyd/$1" }
   ],
   "headers": [
@@ -21,6 +22,20 @@
         { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
         { "key": "Permissions-Policy", "value": "camera=(self), microphone=(), geolocation=()" },
         { "key": "X-Frame-Options", "value": "DENY" }
+      ]
+    },
+    {
+      "source": "/pdf",
+      "headers": [
+        { "key": "Content-Type", "value": "application/pdf" },
+        { "key": "Content-Disposition", "value": "inline; filename=\"IBA_Practical_Definitive_Guide.pdf\"" }
+      ]
+    },
+    {
+      "source": "/aplyd/pdf.pdf",
+      "headers": [
+        { "key": "Content-Type", "value": "application/pdf" },
+        { "key": "Content-Disposition", "value": "inline; filename=\"IBA_Practical_Definitive_Guide.pdf\"" }
       ]
     }
   ]
